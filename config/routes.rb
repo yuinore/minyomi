@@ -12,6 +12,7 @@ Rails.application.routes.draw do
   resources :choices, only: [:index, :create]
   resources :votes, only: [:index, :create]
   resources :profile, only: [:index]
+  resources :tags, only: [:index, :show]
 
   get 'i/:slug', to: 'words#show', as: 'word'
 

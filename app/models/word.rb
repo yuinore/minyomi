@@ -38,4 +38,8 @@ class Word < ApplicationRecord
   validates :name, format: { with: NAME_REGEX }, length: { maximum: 100 }, on: :create
   validates :tags, format: { with: TAGS_REGEX }, length: { maximum: 100 }
   validates :slug, length: { minimum: 1, maximum: 120 }
+
+  def tags_array
+    tags.split(' ').map { |x| x.delete_prefix('#') }
+  end
 end

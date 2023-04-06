@@ -8,8 +8,9 @@
   | なかなか読み方が定まらないことの多いIT用語、そんなIT用語を中心に、いろいろな英単語の読み方に投票していきませんか？
   hr
 
-  = link_to words_path do
-    | 単語一覧
+  = link_to "単語一覧", words_path
+  br
+  = link_to "タグ一覧", tags_path
   br
   = " 現在 #{Word.count} 項目！"
   br

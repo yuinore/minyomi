@@ -26,6 +26,7 @@ class WordsController < ApplicationController
 
     @sorted_choices = @word.choices.sort_by { |c| [-@percentage[c.id][:total_choice_count], c.id] }
     @can_add_new_choice = (@sorted_choices.size < Choice::MAX_CHOICES_COUNT)
+    @tags = @word.tags_array
   end
 
   def new
