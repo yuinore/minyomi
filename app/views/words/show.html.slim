@@ -11,6 +11,10 @@
     - @tags.each do |tag, i|
       = ' ' if i != 0
       = link_to "##{tag}", tag_path(tag)
+    - if current_user
+      = " "
+      = link_to edit_word_path(@word.id) do
+        = "\u270F"
     br
   br
   = form_with url: "/votes", method: :post do |form|

@@ -78,6 +78,32 @@ class WordsController < ApplicationController
     word_active_record.save!
 
     # render json: params
-    redirect_to word_path(@slug), notice: '単語を追加しました。'
+    redirect_to show_word_path(@slug), notice: '単語を追加しました。'
+  end
+
+  def edit
+    @word = Word.find(params[:id])
+
+    @confirming = false
+    @confirmed = false
+  end
+
+  def update
+    @word = Word.find(params[:id])
+
+    if params[:confirmed].nil? || params[:confirmed] != 'true'
+      @confirming = true
+      @confirmed = false
+      return render 'edit'
+    end
+    @confirming = true
+    @confirmed = true
+
+    @word.with_lock do
+      @word.tags = params[:tags]
+      @word.save!
+    end
+
+    redirect_to show_word_path(@word.slug), notice: '単語を更新しました。'
   end
 end

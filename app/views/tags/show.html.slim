@@ -9,5 +9,5 @@
     h2
       = key
     - values.each do |word|
-      = link_to word.name, word_path(word.slug)
+      = link_to word.name, show_word_path(word.slug)
       br

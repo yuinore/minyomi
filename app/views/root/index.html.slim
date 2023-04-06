@@ -27,13 +27,13 @@
 
   h2 最近追加された単語
   - Word.order(created_at: :DESC).limit(10).each do |word|
-    = link_to word.name, word_path(word.slug)
+    = link_to word.name, show_word_path(word.slug)
     br
   hr
 
   h2 最近投票された単語
   - Word.order(last_voted_at: :DESC).limit(10).each do |word|
-    = link_to word.name, word_path(word.slug)
+    = link_to word.name, show_word_path(word.slug)
     br
 
 - if current_user&.admin?

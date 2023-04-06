@@ -41,6 +41,6 @@ class ChoicesController < ApplicationController
       end
     end
 
-    redirect_to word_path(@word.slug), notice: '新しい読み方を追加しました。'
+    redirect_to show_word_path(@word.slug), notice: '新しい読み方を追加しました。'
   end
 end
