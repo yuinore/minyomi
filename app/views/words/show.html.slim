@@ -61,6 +61,15 @@
   - else
     | 追加できる読み方の数が上限に達しました。
 
+  .word_recommend
+    h3 この単語に投票した人はこんな単語にも投票しています
+    - @word.recommend.each_with_index do |recommend, i|
+      = ' / ' if i != 0
+      = link_to recommend[:word].name, show_word_path(recommend[:word].slug)
+      = ' ('
+      = recommend[:count]
+      = '人)'
+
   - if current_user&.admin?
     h2 デバッグ情報
     table border="1" align="center"

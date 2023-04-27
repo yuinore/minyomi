@@ -25,6 +25,16 @@
     | して単語を追加！
   hr
 
+  h2 最近よく投票されている単語
+  - Word.recommend(Choice.all).each do |recommend|
+    = link_to recommend[:word].name, show_word_path(recommend[:word].slug)
+    = ' ('
+    = recommend[:count]
+    = '人)'
+    br
+  hr
+
+
   h2 最近追加された単語
   - Word.order(created_at: :DESC).limit(10).each do |word|
     = link_to word.name, show_word_path(word.slug)

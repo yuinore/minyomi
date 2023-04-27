@@ -42,4 +42,31 @@ class Word < ApplicationRecord
   def tags_array
     tags.split(' ').map { |x| x.delete_prefix('#') }
   end
+
+  def recommend
+    Word.recommend(choices, id)
+  end
+
+  def self.recommend(choices, word_id = -1)
+    # ここから最適化してない処理（バッチ処理にしないと重いかも）
+    choice_ids = choices.map(&:id)
+
+    user_ids = Vote.where(choice_id: choice_ids).pluck(:user_id).compact
+    sessions = Vote.where(choice_id: choice_ids).pluck(:session).compact
+
+    vote_counts = Vote.where(user_id: user_ids).or(Vote.where(session: sessions)).group(:choice_id).count
+
+    all_words = Word.all.index_by(&:id)
+    all_choices = Choice.all.index_by(&:id)
+
+    counts = Hash.new { 0 }
+
+    vote_counts.each do |k, v|
+      counts[all_choices[k].word_id] += v
+    end
+
+    counts_sorted = counts.sort_by { |k, v| -v }.filter { |k, v| v >= 3 }.reject { |k, v| k == word_id }.take(10)
+
+    counts_sorted.map { |k, v| { word: all_words[k], count: v } }
+  end
 end
