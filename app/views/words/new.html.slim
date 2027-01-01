@@ -17,7 +17,7 @@
         span
           | URL：
           .new_word_confirm_bold
-            = "#{request.url}/i/#{@slug}".gsub(/\/+/, "\\0\u200B")
+            = "#{request.protocol}#{request.host_with_port}/i/#{@slug}".gsub(/\/+/, "\\0\u200B")
         br
         span
           | タグ：

@@ -8,8 +8,9 @@
   | なかなか読み方が定まらないことの多いIT用語、そんなIT用語を中心に、いろいろな英単語の読み方に投票していきませんか？
   hr
 
-  = link_to words_path do
-    | 単語一覧
+  = link_to "単語一覧", words_path
+  br
+  = link_to "タグ一覧", tags_path
   br
   = " 現在 #{Word.count} 項目！"
   br
@@ -24,15 +25,25 @@
     | して単語を追加！
   hr
 
+  h2 最近よく投票されている単語
+  - Word.recommend(Choice.all).each do |recommend|
+    = link_to recommend[:word].name, show_word_path(recommend[:word].slug)
+    = ' ('
+    = recommend[:count]
+    = '人)'
+    br
+  hr
+
+
   h2 最近追加された単語
   - Word.order(created_at: :DESC).limit(10).each do |word|
-    = link_to word.name, word_path(word.slug)
+    = link_to word.name, show_word_path(word.slug)
     br
   hr
 
   h2 最近投票された単語
   - Word.order(last_voted_at: :DESC).limit(10).each do |word|
-    = link_to word.name, word_path(word.slug)
+    = link_to word.name, show_word_path(word.slug)
     br
 
 - if current_user&.admin?

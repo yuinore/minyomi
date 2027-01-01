@@ -1,0 +1,13 @@
+.main_container
+  h1
+    - if @search_query
+      | タグ検索：
+      = @search_query
+    - else
+      | タグ一覧
+  - @words_index_by_tags.each do |key, values|
+    h2
+      = key
+    - values.each do |word|
+      = link_to word.name, show_word_path(word.slug)
+      br

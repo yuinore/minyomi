@@ -8,12 +8,13 @@ Rails.application.routes.draw do
   get 'auth/failure', to: redirect('/')
   get 'logout', to: 'sessions#destroy', as: 'logout'
 
-  resources :words, only: [:index, :new, :create]
+  resources :words, only: [:index, :new, :create, :edit, :update]
   resources :choices, only: [:index, :create]
   resources :votes, only: [:index, :create]
   resources :profile, only: [:index]
+  resources :tags, only: [:index, :show]
 
-  get 'i/:slug', to: 'words#show', as: 'word'
+  get 'i/:slug', to: 'words#show', as: 'show_word'
 
   resources :sessions, only: [:create, :destroy]
 end

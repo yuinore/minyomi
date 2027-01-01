@@ -8,7 +8,13 @@
   .subtitle
     | このIT用語、みんなは何て読む？
     br
-    = @word.tags
+    - @tags.each do |tag, i|
+      = ' ' if i != 0
+      = link_to "##{tag}", tag_path(tag)
+    - if current_user
+      = " "
+      = link_to edit_word_path(@word.id) do
+        = "\u270F"
     br
   br
   = form_with url: "/votes", method: :post do |form|
@@ -54,6 +60,15 @@
       | して読み方を追加！
   - else
     | 追加できる読み方の数が上限に達しました。
+
+  .word_recommend
+    h3 この単語に投票した人はこんな単語にも投票しています
+    - @word.recommend.each_with_index do |recommend, i|
+      = ' / ' if i != 0
+      = link_to recommend[:word].name, show_word_path(recommend[:word].slug)
+      = ' ('
+      = recommend[:count]
+      = '人)'
 
   - if current_user&.admin?
     h2 デバッグ情報
